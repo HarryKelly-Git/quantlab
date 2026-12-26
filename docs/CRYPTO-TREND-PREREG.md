@@ -74,6 +74,18 @@ swing low"), the code uses one fixed reading (lowest low of 10 bars), written ne
 A rule is **profitable** only if its net return is positive in TRAIN, VAL and OOS on that market. With hundreds of
 combinations some will pass by luck, so the family is also judged by Hansen's SPA test, and no YouTube rule can be promoted from Part B alone.
 
+## Coding choices fixed before the first result (same day)
+
+- **Part A window.** Both coins must exist, so data starts 2015-08-07 and scoring starts 360 days later (2016-08-01), once every
+  lookback is full. All rules, the benchmark and the shuffles use this window. TRAIN is therefore 2016-08..2019.
+- **Benchmark.** 50/50 BTC and ETH through the same engine, costs and 5% rebalance rule.
+- **Part B window.** Each market starts at its first bar; the first 250 bars are warm-up and are not scored.
+- **Counting.** Every Part A, robustness and Part B run is one configuration. Trial Sharpes are measured on daily returns.
+- **Part B readings** are listed per rule in `src/quantlab/crypto/youtube.py` (`RULES`), one per rule, none tuned.
+- **T-bills** are the fixed averages above, not a daily series.
+- **SPA family:** Part B rules on one market and bar size share a calendar, so the test runs on daily returns over the days
+  common to all of them, with buy-and-hold not included.
+
 ## HOLDOUT EVALUATION
 
 Only the best-verdict rule from Part A (C1 wins ties) is evaluated, once, on 2025-01-01..2026-12-24. It is reported
