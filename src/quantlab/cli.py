@@ -243,6 +243,24 @@ def cmd_dashboard(args) -> int:
     return 0
 
 
+def cmd_crypto_bot(args) -> int:
+    """Crypto trend PAPER bot: run | status | pause | resume."""
+    from quantlab.config import load_config
+    from quantlab.crypto.bot import CryptoBot
+    from quantlab.secrets import load_dotenv
+    config = load_config(args.config)
+    load_dotenv(config.root / ".env")
+    bot = CryptoBot(config)
+    if args.action == "run":
+        out = bot.run()
+    elif args.action == "status":
+        out = bot.status()
+    else:
+        out = bot.set_paused(args.action == "pause", args.reason)
+    _print(out)
+    return 1 if out.get("status") == "NO_TRADE" else 0
+
+
 def cmd_paper(args) -> int:
     """Alpaca PAPER runner: preflight | start | status | stop | order-test."""
     ctx = _ctx(args)
@@ -747,6 +765,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--paper", action="store_true", help="submit the chosen structure to the OPT paper book (gated)")
     s.add_argument("--qty", type=int, default=1), s.add_argument("--as-of", help="mark up to this session")
     s.set_defaults(fn=cmd_options)
+
+    s = sub.add_parser("crypto-bot", help="crypto trend PAPER bot, once a day after 00:00 UTC: run | status | pause | resume")
+    s.add_argument("action", choices=["run", "status", "pause", "resume"])
+    s.add_argument("--reason", default="set by a person")
+    s.set_defaults(fn=cmd_crypto_bot)
 
     s = sub.add_parser("dashboard", help="serve the read-only dashboard on localhost")
     s.add_argument("--port", type=int), s.add_argument("--allow-remote", action="store_true")

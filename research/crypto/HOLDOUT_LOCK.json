@@ -1,0 +1,15 @@
+{
+ "sealed": true,
+ "holdout_start": "2025-01-01",
+ "sealed_on": "2026-12-26",
+ "max_evaluations": 1,
+ "evaluations_used": 1,
+ "evaluations": [
+  {
+   "rule": "C1",
+   "commit": "7c6d6c2707cc909c72c61b0adbb63b223cf622d8",
+   "ts": "2026-12-26T00:14:29.563280+00:00"
+  }
+ ],
+ "scope": "crypto only; the equity holdout has its own lock in research/alpha"
+}

@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-10-12 08:08 UTC",
+ "generated_at": "2026-12-26 03:25 UTC",
  "headline": "No money-making rule has been proven yet. The paper bot runs, but its strategies earn about zero on honest 2016-24 data.",
  "paper_only": true,
- "holdout": "2025+ data is sealed and untouched (0 of 1 uses).",
+ "holdout": "2025+ stock data is sealed and untouched (0 of 1 uses). The crypto study used its own 2025-26 test once, and the GitHub finalists were checked on that period once.",
  "counts": {
-  "ideas": 61,
-  "ledger_runs": 856,
-  "FAILED": 36,
+  "ideas": 67,
+  "ledger_runs": 887,
+  "FAILED": 39,
   "NO_IMPROVEMENT": 9,
   "BLOCKED": 1,
   "USEFUL": 4,
-  "WATCH": 2,
-  "RISK_ONLY": 9
+  "WATCH": 4,
+  "RISK_ONLY": 10
  },
  "findings": [
   {
@@ -53,7 +53,8 @@
   "news": "News and big moves",
   "options": "Options",
   "vol": "Volatility forecasting",
-  "market": "Whole-market timing (ETF money)"
+  "market": "Whole-market timing (ETF money)",
+  "crypto": "Crypto trends, YouTube and GitHub strategies"
  },
  "ideas": [
   {
@@ -665,6 +666,66 @@
    "key_number": "60-day excess vs SPY: -0.27%, +3.40%, +0.23% (2,343 events)",
    "meaning": "No reliable edge in tradeable stocks after costs.",
    "source": "research/alpha/results/insider/insider_study.json"
+  },
+  {
+   "id": "CR1",
+   "area": "crypto",
+   "name": "Follow Bitcoin and Ether trends with small positions",
+   "question": "Can a trend rule beat holding crypto?",
+   "verdict": "RISK_ONLY",
+   "key_number": "2016-24: +26.5%/yr, worst fall -16.6%, vs holding +104.9%/yr and -87.8%. Sealed 2025-26: -1.5% vs -48.4%",
+   "meaning": "Protected money in the crash but made none in 2025-26. Worth a paper test, not real money.",
+   "source": "research/crypto/holdout_result.json"
+  },
+  {
+   "id": "CR2",
+   "area": "crypto",
+   "name": "Hold crypto only above its 200-day average",
+   "question": "Is a simpler trend rule enough?",
+   "verdict": "WATCH",
+   "key_number": "2016-24: +107.0%/yr, worst fall -66.2%",
+   "meaning": "Good history, but not above what luck gives after 360 tries, and still a fall of about two thirds.",
+   "source": "docs/CRYPTO-TREND-PREREG.md"
+  },
+  {
+   "id": "CR3",
+   "area": "crypto",
+   "name": "Hold crypto only when it is up over 28 days",
+   "question": "Is a simpler trend rule enough?",
+   "verdict": "WATCH",
+   "key_number": "2016-24: +98.8%/yr, worst fall -64.9%",
+   "meaning": "Good history, but not above what luck gives after 360 tries, and still a fall of about two thirds.",
+   "source": "docs/CRYPTO-TREND-PREREG.md"
+  },
+  {
+   "id": "YT",
+   "area": "crypto",
+   "name": "Fourteen strategies from popular YouTube videos",
+   "question": "Do the famous video strategies work?",
+   "verdict": "FAILED",
+   "key_number": "62 of 336 set-ups made money in all three periods; luck test p=0.26",
+   "meaning": "The best results are what chance alone would produce.",
+   "source": "research/crypto/dev_results.json"
+  },
+  {
+   "id": "GH",
+   "area": "crypto",
+   "name": "1,437 ready-made bot strategies from GitHub",
+   "question": "Do the bots people share for free work?",
+   "verdict": "FAILED",
+   "key_number": "750 traded; 28 cheated with future prices; 37 made money in all three periods; 2 also beat holding, then ended at -31.8% and -15.9% in 2025-26",
+   "meaning": "The typical one loses about nine tenths of the money to trading costs.",
+   "source": "docs/GITHUB-STRATEGIES-RESULTS.md"
+  },
+  {
+   "id": "ETF",
+   "area": "market",
+   "name": "Twenty-four published fund-rotation rules",
+   "question": "Does moving between stock, bond and gold funds beat holding?",
+   "verdict": "FAILED",
+   "key_number": "None beat both the S&P 500 and 60/40 in every period. Closest: S&P 500 with a volatility limit, +10.0%/yr and worst fall -20.4%, vs +11.8%/yr and -47.2% for holding",
+   "meaning": "They can soften falls, usually by giving up return. No sign of skill.",
+   "source": "docs/GITHUB-STRATEGIES-RESULTS.md"
   }
  ],
  "fixes": [

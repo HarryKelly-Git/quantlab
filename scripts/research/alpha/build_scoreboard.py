@@ -31,6 +31,7 @@ AREAS = {
     "options": "Options",
     "vol": "Volatility forecasting",
     "market": "Whole-market timing (ETF money)",
+    "crypto": "Crypto trends, YouTube and GitHub strategies",
 }
 
 
@@ -389,6 +390,44 @@ NEXT = [
 ]
 
 
+def crypto_rows() -> list[dict]:
+    """The crypto study keeps its own files and its own sealed period (docs/CRYPTO-TREND-PREREG.md)."""
+    d = ROOT / "research" / "crypto"
+    dev, hold = json.loads((d / "dev_results.json").read_text()), json.loads((d / "holdout_result.json").read_text())
+    c1, bench, src = dev["part_a"]["C1"]["splits"]["FULL"], dev["benchmark"]["FULL"], "docs/CRYPTO-TREND-PREREG.md"
+    rows = [idea("CR1", "crypto", "Follow Bitcoin and Ether trends with small positions", "Can a trend rule beat holding crypto?",
+                 "RISK_ONLY", f"2016-24: {pct(c1['cagr'])}/yr, worst fall {pct(c1['max_drawdown'])}, vs holding {pct(bench['cagr'])}/yr and "
+                 f"{pct(bench['max_drawdown'])}. Sealed 2025-26: {pct(hold['C1']['total_return'])} vs {pct(hold['HOLD']['total_return'])}",
+                 "Protected money in the crash but made none in 2025-26. Worth a paper test, not real money.",
+                 "research/crypto/holdout_result.json")]
+    for k, name in (("C2", "Hold crypto only above its 200-day average"), ("C3", "Hold crypto only when it is up over 28 days")):
+        x = dev["part_a"][k]["splits"]["FULL"]
+        rows.append(idea(f"CR{k[1]}", "crypto", name, "Is a simpler trend rule enough?", "WATCH",
+                         f"2016-24: {pct(x['cagr'])}/yr, worst fall {pct(x['max_drawdown'])}",
+                         "Good history, but not above what luck gives after 360 tries, and still a fall of about two thirds.", src))
+    b = dev["part_b"]
+    rows.append(idea("YT", "crypto", "Fourteen strategies from popular YouTube videos", "Do the famous video strategies work?", "FAILED",
+                     f"{sum(r['profitable'] for r in b)} of {len(b)} set-ups made money in all three periods; luck test "
+                     f"p={dev['part_b_family']['spa']['p_value']:.2f}", "The best results are what chance alone would produce.",
+                     "research/crypto/dev_results.json"))
+    g, fin = (json.loads((ROOT / "research" / "github" / f).read_text(encoding="utf-8")) for f in ("summary.json", "final_check.json"))
+    rows.append(idea("GH", "crypto", f"{g['strategies']:,} ready-made bot strategies from GitHub", "Do the bots people share for free work?", "FAILED",
+                     f"{g['traded']} traded; {g['look_ahead']} cheated with future prices; {g['profitable']} made money in all three periods; "
+                     f"{g['beat_hold']} also beat holding, then ended at {pct(fin['results']['AlligatorStrategy']['total'])} and "
+                     f"{pct(fin['results']['VolatilitySystem']['total'])} in 2025-26",
+                     "The typical one loses about nine tenths of the money to trading costs.", "docs/GITHUB-STRATEGIES-RESULTS.md"))
+    return rows
+
+
+def allocation_rows() -> list[dict]:
+    a = json.loads((ROOT / "research" / "allocation" / "results.json").read_text(encoding="utf-8"))
+    r, spy = a["rules"]["E15"], a["rules"]["SPY"]
+    return [idea("ETF", "market", "Twenty-four published fund-rotation rules", "Does moving between stock, bond and gold funds beat holding?", "FAILED",
+                 f"None beat both the S&P 500 and 60/40 in every period. Closest: S&P 500 with a volatility limit, {pct(r['FULL']['cagr'])}/yr and "
+                 f"worst fall {pct(r['FULL']['max_dd'])}, vs {pct(spy['FULL']['cagr'])}/yr and {pct(spy['FULL']['max_dd'])} for holding",
+                 "They can soften falls, usually by giving up return. No sign of skill.", "docs/GITHUB-STRATEGIES-RESULTS.md")]
+
+
 def findings() -> list[dict]:
     """The few facts that matter most, each with its evidence file."""
     out = [{"text": "The bot's six replayable strategies earn about zero on honest 2016-24 data (2022-24 Sharpe +0.01).",
@@ -426,7 +465,7 @@ def findings() -> list[dict]:
 def main() -> None:
     m_rows, m_chart = market_rows()
     b_rows, f_chart = bot_rows()
-    ideas = b_rows + static_rows() + m_rows + overnight_rows()
+    ideas = b_rows + static_rows() + m_rows + overnight_rows() + crypto_rows() + allocation_rows()
     counts: dict[str, int] = {}
     for r in ideas:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
@@ -436,7 +475,7 @@ def main() -> None:
         "headline": "No money-making rule has been proven yet. The paper bot runs, but its strategies earn about zero "
                     "on honest 2016-24 data.",
         "paper_only": True,
-        "holdout": "2025+ data is sealed and untouched (0 of 1 uses).",
+        "holdout": "2025+ stock data is sealed and untouched (0 of 1 uses). The crypto study used its own 2025-26 test once, and the GitHub finalists were checked on that period once.",
         "counts": {"ideas": len(ideas), "ledger_runs": len([x for x in ledger if x.strip()]), **counts},
         "findings": findings(),
         "areas": AREAS, "ideas": ideas, "fixes": FIXES, "next_steps": NEXT,

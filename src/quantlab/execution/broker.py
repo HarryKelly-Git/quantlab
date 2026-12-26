@@ -21,8 +21,8 @@ from quantlab.core.types import OrderStatus, Side
 
 ORDER_TYPES = frozenset({"market", "limit", "stop"})
 # gtc exists ONLY for the broker-held protective stop (a stop-market sell resting at the broker);
-# entries and exits stay opg/day.
-TIME_IN_FORCE = frozenset({"opg", "day", "gtc"})
+# entries and exits stay opg/day. ioc exists ONLY for crypto pairs ("BTC/USD"), which Alpaca does not accept as opg/day.
+TIME_IN_FORCE = frozenset({"opg", "day", "gtc", "ioc"})
 ORDER_LIST_STATUSES = frozenset({"open", "closed", "all"})
 MAX_CLIENT_ORDER_ID_LEN = 48          # Alpaca allows 128; we keep ids short and readable
 _CLIENT_ID_RE = re.compile(r"^[A-Za-z0-9._:-]+$")
@@ -106,6 +106,8 @@ class OrderRequest:
             raise ValueError(f"{self.order_type} orders must not carry a stop_price")
         if self.time_in_force == "gtc" and self.order_type != "stop":
             raise ValueError("gtc is reserved for the broker-held protective stop")
+        if ("/" in self.symbol) != (self.time_in_force == "ioc"):
+            raise ValueError("ioc is for crypto pairs, and crypto pairs are ioc")
         # Alpaca: fractional orders are DAY-only (no opg). Enforced here so the simulated and the
         # Alpaca book accept exactly the same orders.
         if self.time_in_force == "opg" and not is_whole(self.qty):
