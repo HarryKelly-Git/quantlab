@@ -37,6 +37,7 @@ def config(tmp_path):
             "var_dir": str(var), "db_path": str(var / "quantlab.db"), "data_dir": str(var / "data"),
             "log_dir": str(var / "logs"), "report_dir": str(var / "reports"), "model_dir": str(var / "models"),
         },
+        "crypto_bot": {"state_dir": str(var / "crypto_bot")},
         "benchmarks": SYNTHETIC_BENCHMARKS,
         "providers": {"prices": "synthetic", "corporate_actions": "synthetic", "reference": "synthetic",
                       "fundamentals": "synthetic", "events": "synthetic", "news": "synthetic"},

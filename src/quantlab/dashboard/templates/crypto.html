@@ -1,0 +1,102 @@
+{% extends "base.html" %}{% block title %}crypto trend bot{% endblock %}
+{% macro pct(x, d=0) %}{{ "%+.*f"|format(d, x * 100) }}%{% endmacro %}
+{% macro tally(rows, first) %}<div class="scroll"><table class="t"><thead><tr><th>{{ first }}</th><th class="n">Set-ups</th><th class="n">Made money in all 3 periods</th><th class="n">Also beat holding</th><th class="n">Median a year</th><th class="n">Best a year</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{% if r.url %}<a href="{{ r.url }}" rel="noreferrer">{{ r.title }}</a> <span class="muted">{{ r.views }} views</span>{% else %}{{ r.name }}{% endif %}</td><td class="n">{{ r.setups }}</td>
+<td class="n"><span class="meter" aria-hidden="true"><i style="width:{{ (100 * r.profitable / r.setups)|round(1) }}%"></i></span><span class="cnt">{{ r.profitable }}</span></td><td class="n">{{ r.beat_hold }}</td><td class="n">{{ pct(r.median_cagr, 1) }}</td><td class="n">{{ pct(r.best_cagr) }}</td></tr>{% endfor %}</tbody></table></div>{% endmacro %}
+{% block head %}<style>
+.cr{--s0:#8a8881;--s1:#257de0;--s2:#f47230;--s3:#00b894;--card:#fff}
+@media (prefers-color-scheme:dark){.cr{--s0:#9a978f;--s1:#338ced;--s2:#e76624;--s3:#00a888;--card:#1d1d1b}}
+.cr{max-width:1180px;margin:0 auto}.cr p{max-width:72ch}.cr a{color:var(--accent)}
+.cr h1{font-size:26px;line-height:1.2;margin:14px 0 6px;letter-spacing:-.01em;text-wrap:balance}.cr h2{font-size:18px;margin:34px 0 4px}.cr h2+p{margin-top:0}
+.lead{font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.tile span{display:block;color:var(--muted);font-size:13px}.tile b{display:block;font-size:28px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:12px}
+.card h3{margin:0 0 2px;font-size:15px}.card>p{margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:6px 0}.legend i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.plot{position:relative}.plot svg{display:block;width:100%;height:auto;outline-offset:4px}.plot text{fill:var(--muted);font-size:12px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:12px;box-shadow:0 2px 10px #0002;white-space:nowrap}
+.tip div{display:flex;gap:8px;align-items:center}.tip i{width:12px;border-top:2px solid}.tip b{min-width:52px}
+.scroll{overflow-x:auto}.cr table.t{display:table;margin:8px 0 4px}.cr .t th{white-space:normal;vertical-align:bottom}.cr .n{text-align:right;font-variant-numeric:tabular-nums}
+.meter{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-right:6px}.meter i{display:block;height:100%;border-radius:3px;background:var(--s1)}
+.cnt{display:inline-block;min-width:2ch}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}code{font-size:13px}
+</style>{% endblock %}
+{% block body %}<div class="cr">
+{% if not c %}<h1>No crypto study yet</h1><p>Run <code>scripts/research/crypto/run_dev.py</code>.</p>{% else %}
+{% set c1 = c.rules[0] %}{% set h = c.holdout %}
+<h1>The trend rule protected money, but it has not proved it can make money</h1>
+<p class="lead">It earned {{ pct(c1.splits.FULL.cagr, 1) }} a year from 2016 to 2024. In the sealed 2025&ndash;26 test it ended at {{ pct(h.C1.total_return, 1) }}, while holding Bitcoin and Ether ended at {{ pct(h.HOLD.total_return) }}. The bot uses simulated money only.</p>
+<div class="tiles">
+<div class="tile"><span>2016&ndash;24, a year after costs</span><b>{{ pct(c1.splits.FULL.cagr, 1) }}</b><span>holding: {{ pct(c.benchmark.FULL.cagr) }}</span></div>
+<div class="tile"><span>2016&ndash;24, worst fall</span><b>{{ pct(c1.splits.FULL.max_drawdown) }}</b><span>holding: {{ pct(c.benchmark.FULL.max_drawdown) }}</span></div>
+<div class="tile"><span>Sealed 2025&ndash;26, total</span><b>{{ pct(h.C1.total_return, 1) }}</b><span>holding: {{ pct(h.HOLD.total_return) }}</span></div>
+<div class="tile"><span>Sealed 2025&ndash;26, worst fall</span><b>{{ pct(h.C1.max_drawdown) }}</b><span>holding: {{ pct(h.HOLD.max_drawdown) }}</span></div>
+</div>
+
+<h2>Paper bot</h2>
+{% set bot = c.bot %}
+{% if not bot.last %}<p>The bot has not run on this computer yet. Start it with <code>scripts\crypto_bot_daily.cmd</code>. Setup is in <code>docs/CRYPTO-BOT.md</code>.</p>
+{% else %}<p><span class="tag">{{ bot.last.status|replace("_", " ")|lower }}</span> Last run {{ bot.last.at[:16]|replace("T", " ") }} UTC: {{ bot.last.reason }}.{% if bot.state.paused %} <strong class="bad">Paused: {{ bot.state.paused_reason }}.</strong>{% endif %}</p>
+{% if bot.signal %}<div class="two"><div class="card"><h3>Target after {{ bot.signal.bar_day }}</h3><table class="t"><thead><tr><th>Coin</th><th class="n">Close</th><th class="n">Share of account</th></tr></thead><tbody>
+{% for coin, w in bot.signal.target_weights.items() %}<tr><td>{{ coin }}</td><td class="n">${{ "{:,.2f}".format(bot.signal.closes[coin]) }}</td><td class="n">{{ "%.1f"|format(w * 100) }}%</td></tr>{% endfor %}
+<tr><td>Cash</td><td></td><td class="n">{{ "%.1f"|format((1 - bot.signal.target_weights.values()|sum) * 100) }}%</td></tr></tbody></table></div>
+<div class="card"><h3>Paper account</h3>{% if bot.equity %}<p class="lead"><strong>${{ "{:,.2f}".format(bot.equity[-1][1]) }}</strong> on {{ bot.equity[-1][0] }}, {{ pct(bot.equity[-1][1] / bot.equity[0][1] - 1, 1) }} since {{ bot.equity[0][0] }}</p>{% else %}<p>Not connected. The bot is showing its signal only.</p>{% endif %}</div></div>{% endif %}
+<details><summary>Last {{ bot.runs|length }} of {{ bot.n_runs }} runs</summary><div class="scroll"><table class="t"><thead><tr><th>Time (UTC)</th><th>Result</th><th>Detail</th><th>Orders</th></tr></thead><tbody>
+{% for r in bot.runs %}<tr><td>{{ r.at[:16]|replace("T", " ") }}</td><td>{{ r.status|replace("_", " ")|lower }}</td><td>{{ r.reason }}</td><td>{% for o in r.orders or [] %}{{ o.side }} {{ o.symbol }} {{ o.status|lower }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody></table></div></details>{% endif %}
+
+<h2>Growth of $1</h2>
+<p>Bitcoin and Ether, half each, after a trading cost on every fill. Idle cash earns nothing in these tests.</p>
+<div class="two">
+<div class="card"><h3>Study period, Aug 2016 to Dec 2024</h3><p class="muted">Each gridline is ten times the one below. Rules were chosen and judged here.</p><div class="legend" data-legend="dev"></div><div class="plot" data-chart="dev"></div></div>
+<div class="card"><h3>Sealed test, Jan 2025 to Dec 2026</h3><p class="muted">Opened once, after the rule was fixed.</p><div class="legend" data-legend="holdout"></div><div class="plot" data-chart="holdout"></div></div>
+</div>
+
+<h2>Three trend rules, period by period</h2>
+<p>Yearly return, with the worst fall beside it. Sharpe is return for the bumpiness taken; higher is better.</p>
+<div class="scroll"><table class="t"><thead><tr><th>Rule</th>{% for p in c.periods.values() %}<th class="n">{{ p }}</th>{% endfor %}<th class="n">All years</th><th class="n">Sharpe</th><th class="n">Trades a year</th></tr></thead><tbody>
+{% for r in c.rules %}<tr><td>{{ r.name }}</td>{% for s in c.periods %}<td class="n">{{ pct(r.splits[s].cagr) }} <span class="muted">/ {{ pct(r.splits[s].max_drawdown) }}</span></td>{% endfor %}<td class="n">{{ pct(r.splits.FULL.cagr) }} <span class="muted">/ {{ pct(r.splits.FULL.max_drawdown) }}</span></td><td class="n">{{ "%.2f"|format(r.splits.FULL.sharpe) }}</td><td class="n">{{ "%.0f"|format(r.trades_per_year) }}</td></tr>{% endfor %}
+<tr><td>Holding both</td>{% for s in c.periods %}<td class="n">{{ pct(c.benchmark[s].cagr) }} <span class="muted">/ {{ pct(c.benchmark[s].max_drawdown) }}</span></td>{% endfor %}<td class="n">{{ pct(c.benchmark.FULL.cagr) }} <span class="muted">/ {{ pct(c.benchmark.FULL.max_drawdown) }}</span></td><td class="n">{{ "%.2f"|format(c.benchmark.FULL.sharpe) }}</td><td></td></tr></tbody></table></div>
+<p>None earned the label &ldquo;profitable&rdquo;. After {{ c.configurations }} set-ups were tried, a lucky winner could be expected to reach a Sharpe of about {{ "%.2f"|format(c1.sharpe_hurdle) }}, and the best of these three reached {{ "%.2f"|format(c1.splits.FULL.sharpe) }}.</p>
+
+<h2>What popular YouTube strategies did</h2>
+<p>Fourteen rules were coded from the videos and run as {{ c.video_setups }} set-ups. {{ c.video_profitable }} made money in all three periods and {{ c.video_beat_hold }} also beat simply holding on Sharpe. A test for luck across all of them gives p = {{ "%.2f"|format(c.spa_p) }}, so the best results are consistent with chance.</p>
+{{ tally(c.video, "Strategy") }}
+<div class="two"><div><h2>By bar size</h2>{{ tally(c.bars, "Bar") }}</div><div><h2>By market</h2>{{ tally(c.markets, "Market") }}</div></div>
+
+<h2>Attempts to break the bot&rsquo;s rule</h2>
+<p>Results for 2016&ndash;24, or since the coin or bar size had data. Without its best 5% of days the rule loses money, so a few big trends carry it.</p>
+<details><summary>All {{ c.stress|length }} checks</summary><div class="scroll"><table class="t"><thead><tr><th>Change</th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th></tr></thead><tbody>
+{% for r in c.stress %}<tr><td>{{ r.name }}</td><td class="n">{{ pct(r.cagr, 1) }}</td><td class="n">{{ "%.2f"|format(r.sharpe) }}</td><td class="n">{{ pct(r.max_drawdown) }}</td></tr>{% endfor %}</tbody></table></div></details>
+<p class="muted">Method fixed before any result: <code>docs/CRYPTO-TREND-PREREG.md</code>. Saved results: <code>research/crypto/</code>.</p>
+<script type="application/json" id="cr-data">{{ c.charts|tojson }}</script>
+<script>
+(() => {
+const NS="http://www.w3.org/2000/svg", D=JSON.parse(document.getElementById("cr-data").textContent);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+const money=v=>"$"+(v>=100?v.toFixed(0):v.toFixed(2)), W=560,H=300,L=46,R=12,T=10,B=26;
+for(const box of document.querySelectorAll("[data-chart]")){
+  const {log,series}=D[box.dataset.chart], dates=series[0].points.map(p=>p[0]), n=dates.length;
+  const f=v=>log?Math.log10(v):v, all=series.flatMap(s=>s.points.map(p=>f(p[1])));
+  let lo=Math.min(...all),hi=Math.max(...all);const step=log?1:.25;lo=Math.floor(lo/step+.15)*step;hi=Math.ceil(hi/step)*step;
+  const x=i=>L+(W-L-R)*i/(n-1), y=v=>T+(H-T-B)*(1-(f(v)-lo)/(hi-lo));
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img",tabindex:0,"aria-label":"Growth of $1: "+series.map(s=>`${s.name} ends at ${money(s.points[n-1][1])}`).join(", ")},box);
+  for(let g=lo;g<=hi+1e-9;g+=step){const v=log?10**g:g;el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--line)"},svg);
+    el("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},svg).textContent=log?"$"+(v>=1?v.toFixed(0):v):"$"+v.toFixed(2)}
+  let last="",shown=0;dates.forEach((d,i)=>{const yr=d.slice(0,4);if(yr!==last){if(last&&x(i)<W-34&&(!log||shown++%2===0))el("text",{x:x(i),y:H-6,"text-anchor":"middle"},svg).textContent=yr;last=yr}});
+  const lg=document.querySelector(`[data-legend="${box.dataset.chart}"]`);
+  for(const s of [...series].reverse())el("path",{d:"M"+s.points.map((p,i)=>x(i).toFixed(1)+" "+y(p[1]).toFixed(1)).join("L"),fill:"none",stroke:`var(--s${s.slot})`,"stroke-width":2,"stroke-linejoin":"round"},svg);
+  for(const s of series){const k=document.createElement("span"),i=document.createElement("i");i.style.borderColor=`var(--s${s.slot})`;k.append(i,`${s.name}: ${money(s.points[n-1][1])}`);lg.append(k)}
+  const cross=el("line",{y1:T,y2:H-B,stroke:"var(--muted)",visibility:"hidden"},svg), tip=document.createElement("div");tip.className="tip";tip.hidden=true;box.append(tip);
+  let at=n-1;
+  const show=i=>{at=Math.max(0,Math.min(n-1,i));cross.setAttribute("x1",x(at));cross.setAttribute("x2",x(at));cross.setAttribute("visibility","visible");
+    tip.replaceChildren(dates[at],...series.map(s=>{const r=document.createElement("div"),k=document.createElement("i"),b=document.createElement("b");k.style.borderColor=`var(--s${s.slot})`;b.textContent=money(s.points[at][1]);r.append(k,b,s.name);return r}));
+    tip.hidden=false;const px=x(at)/W*box.clientWidth;tip.style.left=Math.max(0,px>box.clientWidth/2?px-tip.offsetWidth-10:px+10)+"px"};
+  const hide=()=>{tip.hidden=true;cross.setAttribute("visibility","hidden")};
+  svg.addEventListener("pointermove",e=>{const r=svg.getBoundingClientRect();show(Math.round(((e.clientX-r.left)/r.width*W-L)/(W-L-R)*(n-1)))});
+  svg.addEventListener("pointerleave",hide);svg.addEventListener("blur",hide);svg.addEventListener("focus",()=>show(at));
+  svg.addEventListener("keydown",e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m){e.preventDefault();show(at+m*Math.max(1,Math.round(n/60)))}});
+}})();
+</script>{% endif %}</div>{% endblock %}

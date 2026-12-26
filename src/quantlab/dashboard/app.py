@@ -543,6 +543,11 @@ def create_app(ctx: AppContext | None = None) -> FastAPI:
         holdout = db.fetchall("SELECT * FROM holdout_access_log ORDER BY id DESC")
         return render(request, "research.html", hyps=hyps, ledger=ledger, notes=notes, holdout=holdout)
 
+    @app.get("/crypto", response_class=HTMLResponse)
+    def crypto(request: Request):
+        from quantlab.dashboard.crypto import crypto_state
+        return render(request, "crypto.html", c=crypto_state(ctx.config))
+
     @app.get("/alpha", response_class=HTMLResponse)
     def alpha(request: Request):
         from quantlab.dashboard.alpha import alpha_state
