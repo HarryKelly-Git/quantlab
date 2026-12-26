@@ -24,7 +24,7 @@ trials: dict[str, pd.Series] = {}
 def record(name: str, equity: pd.Series) -> dict:
     e = study.daily(equity)
     assert name not in trials
-    trials[name] = e.pct_change().dropna()
+    trials[name] = e.pct_change().iloc[1:].fillna(0.0)      # 0/0 after a wiped-out short: flat
     return study.by_split(e)
 
 
@@ -84,7 +84,9 @@ def main() -> None:
             for k, (fn, title, *_r) in youtube.RULES.items():
                 rule = fn(d)
                 for f in ("entry_l", "entry_s"):
-                    getattr(rule, f)[:249] = False
+                    x = getattr(rule, f).copy()
+                    x[:249] = False
+                    setattr(rule, f, x)
                 for short in (False, True):
                     run = engine.run_trades(a["open"], a["high"], a["low"], a["close"], rule, study.COST[sym], allow_short=short)
                     e = pd.Series(run.equity, d.index).iloc[250:]
@@ -99,7 +101,7 @@ def main() -> None:
     keys = [k for k in trials if k.startswith("Y")]
     eq = pd.DataFrame({k: (1 + trials[k]).cumprod() for k in keys}).dropna()
     eq = eq[eq.index.isin(data.dev("SPY", "1D").index)]
-    X = eq.pct_change().dropna()
+    X = eq.pct_change().iloc[1:].fillna(0.0)
     res["part_b_family"] = {"configs": len(keys), "window": [str(X.index[0].date()), str(X.index[-1].date())],
                             "spa": hansen_spa(X, n_resamples=1000).to_dict(), "effective": effective_trials(X)}
     sh = [float(x.mean() / x.std(ddof=1)) if x.std(ddof=1) > 0 else 0.0 for x in trials.values()]

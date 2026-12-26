@@ -33,7 +33,9 @@ def daily(equity: pd.Series) -> pd.Series:
 
 def stats(e: pd.Series) -> dict[str, Any]:
     """Return, risk and worst fall of a daily equity series. The first value is the starting point."""
-    r = e.pct_change().dropna()
+    if len(e) and e.iloc[0] <= 0:
+        return {"status": "WIPED_OUT", "days": int(len(e)), "total_return": -1.0, "cagr": -1.0}
+    r = e.pct_change().iloc[1:].fillna(0.0)
     if len(r) < 60:
         return {"status": "INSUFFICIENT_SAMPLE", "days": int(len(r))}
     total, sd = float(e.iloc[-1] / e.iloc[0]), float(r.std(ddof=1))
