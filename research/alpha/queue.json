@@ -510,5 +510,21 @@
   "classification": "E",
   "confidence": "medium",
   "next_action": "test OTM put-writing (PUT-index structure) only as a pre-registered hypothesis"
+ },
+ {
+  "id": "LW_williams",
+  "name": "Larry Williams short-term rules (volatility breakout, Oops, Smash Day)",
+  "category": "A",
+  "source": "Harry's request (TikTok 'godfather of trading'); Williams, Long-Term Secrets to Short-Term Trading (1999)",
+  "hypothesis": "Williams' published daily stop-entry rules make money on SPY net of costs and beat buy and hold",
+  "data_required": "SPY daily OHLC (FMP, dividend-adjusted)",
+  "priority": 36,
+  "status": "DONE",
+  "expected_information_value_rank": 36,
+  "compute": "low",
+  "result": "SPY 2010-24 OOS, net: vb_close -12.5%/yr, vb_filtered -1.9%/yr, vb_bailout -15.4%/yr, oops -6.6%/yr, smash -2.9%/yr vs buy and hold +13.8%/yr. Every rule's mean trade is negative even before costs in OOS.",
+  "classification": "E",
+  "confidence": "high",
+  "next_action": "none; his COT/seasonal market selection on futures is untested (no data)"
  }
 ]
