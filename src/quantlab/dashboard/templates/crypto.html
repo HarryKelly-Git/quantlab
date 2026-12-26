@@ -20,7 +20,7 @@
 .tip div{display:flex;gap:8px;align-items:center}.tip i{width:12px;border-top:2px solid}.tip b{min-width:52px}
 .scroll{overflow-x:auto}.cr table.t{display:table;margin:8px 0 4px}.cr .t th{white-space:normal;vertical-align:bottom}.cr .n{text-align:right;font-variant-numeric:tabular-nums}
 .meter{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-right:6px}.meter i{display:block;height:100%;border-radius:3px;background:var(--s1)}
-.cnt{display:inline-block;min-width:2ch}
+.cnt{display:inline-block;min-width:2ch}.cnt.four{min-width:5ch}.meter.wide{width:min(260px,30vw)}
 .tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
 details{margin:10px 0}summary{cursor:pointer;font-weight:600}code{font-size:13px}
 </style>{% endblock %}
@@ -66,11 +66,32 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600}code{font-size:13px
 {{ tally(c.video, "Strategy") }}
 <div class="two"><div><h2>By bar size</h2>{{ tally(c.bars, "Bar") }}</div><div><h2>By market</h2>{{ tally(c.markets, "Market") }}</div></div>
 
+{% if c.github %}{% set g = c.github %}
+<h2>What ready-made GitHub bots did</h2>
+<p>I searched {{ "{:,}".format(g.found) }} trading repositories, downloaded the {{ "{:,}".format(g.downloaded) }} most relevant and ran every Freqtrade strategy in them on Bitcoin, minute by minute, from 2018 to 2024. The typical one turned $1 into {{ "$%.2f"|format(1 + g.median_total) }} after Alpaca&rsquo;s trading costs.</p>
+<div class="scroll"><table class="t"><thead><tr><th>Step</th><th class="n">Strategies left</th></tr></thead><tbody>
+{% for r in g.steps %}<tr><td>{{ r.name }}</td><td class="n"><span class="meter wide" aria-hidden="true"><i style="width:{{ r.share|round(1) }}%"></i></span><span class="cnt four">{{ "{:,}".format(r.count) }}</span></td></tr>{% endfor %}</tbody></table></div>
+<p>{{ g.look_ahead }} were caught using prices from the future, including the most profitable-looking ones. A test for luck across the rest gives p = {{ "%.2f"|format(g.spa_vs_hold) }} against holding, where below 0.05 would be convincing.{% if g.final %} {{ g.final.sentence }}{% endif %}</p>
+<div class="two"><div class="card"><h3>By bar size</h3><p class="muted">Faster bots trade more, so costs eat them.</p><div class="scroll"><table class="t"><thead><tr><th>Bar</th><th class="n">Strategies</th><th class="n">Made money in all 3 periods</th><th class="n">Typical 7-year result</th></tr></thead><tbody>
+{% for r in g.bars %}<tr><td>{{ r.name }}</td><td class="n">{{ r.n }}</td><td class="n">{{ r.profitable }}</td><td class="n">{{ pct(r.median_total) }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card"><h3>Best by worst period</h3><p class="muted">Sharpe in each period. Holding: {{ "%.2f"|format(g.hold.TRAIN.sharpe) }}, {{ "%.2f"|format(g.hold.VAL.sharpe) }}, {{ "%.2f"|format(g.hold.OOS.sharpe) }}.</p><div class="scroll"><table class="t"><thead><tr><th>Strategy</th><th class="n">2018&ndash;19</th><th class="n">2020&ndash;21</th><th class="n">2022&ndash;24</th><th class="n">A year</th><th class="n">Worst fall</th></tr></thead><tbody>
+{% for r in g.best[:8] %}<tr><td>{{ r.name }}{% if r.approx %} <span class="muted">approx.</span>{% endif %}</td><td class="n">{{ "%.2f"|format(r.sharpe.TRAIN) }}</td><td class="n">{{ "%.2f"|format(r.sharpe.VAL) }}</td><td class="n">{{ "%.2f"|format(r.sharpe.OOS) }}</td><td class="n">{{ pct(r.cagr.FULL) }}</td><td class="n">{{ pct(r.max_dd) }}</td></tr>{% endfor %}</tbody></table></div></div></div>
+<p class="muted">{{ g.could_not_run }} could not run (missing files or broken code){% if g.timed_out %} and {{ g.timed_out }} were too slow{% endif %}. &ldquo;Approx.&rdquo; means the strategy has live-trade code that was not simulated. Every strategy is listed in <code>research/github/strategies.csv</code>.</p>{% endif %}
+{% if c.funds %}{% set f = c.funds %}
+<h2>Portfolios of ordinary funds</h2>
+<p>{{ f.rows|length }} published rules for spreading money across stock, bond, gold and commodity funds, July 2008 to 2024. {{ f.positive }} beat Treasury bills in all three periods. {{ f.better or "None" }} beat both the S&amp;P 500 and a plain 60/40 mix on Sharpe and worst fall in every period, and {{ f.passed or "none" }} passed the bar for &ldquo;profitable&rdquo; after {{ f.trials }} tries.</p>
+<div class="scroll"><table class="t"><thead><tr><th>Rule</th><th class="n">A year</th><th class="n">Worst fall</th><th class="n">Worst 3 years</th><th class="n">Sharpe 2008&ndash;13</th><th class="n">2014&ndash;18</th><th class="n">2019&ndash;24</th><th class="n">All years</th></tr></thead><tbody>
+{% macro frow(r) %}<td class="n">{{ pct(r.FULL.cagr, 1) }}</td><td class="n">{{ pct(r.FULL.max_dd) }}</td><td class="n">{{ pct(r.worst_3y) }}</td><td class="n">{{ "%.2f"|format(r.TRAIN.sharpe) }}</td><td class="n">{{ "%.2f"|format(r.VAL.sharpe) }}</td><td class="n">{{ "%.2f"|format(r.OOS.sharpe) }}</td><td class="n">{{ "%.2f"|format(r.FULL.sharpe) }}</td>{% endmacro %}
+<tr><td><strong>S&amp;P 500, just holding</strong></td>{{ frow(f.spy) }}</tr>
+{% for r in f.rows[:8] %}<tr><td>{{ r.name }}</td>{{ frow(r) }}</tr>{% endfor %}</tbody></table></div>
+<details><summary>The other {{ f.rows|length - 8 }} rules</summary><div class="scroll"><table class="t"><thead><tr><th>Rule</th><th class="n">A year</th><th class="n">Worst fall</th><th class="n">Worst 3 years</th><th class="n">Sharpe 2008&ndash;13</th><th class="n">2014&ndash;18</th><th class="n">2019&ndash;24</th><th class="n">All years</th></tr></thead><tbody>{% for r in f.rows[8:] %}<tr><td>{{ r.name }}</td>{{ frow(r) }}</tr>{% endfor %}</tbody></table></div></details>
+<p class="muted">Funds using three times leverage start in mid-2009, after the crash, so their results look better than they should.</p>{% endif %}
+
 <h2>Attempts to break the bot&rsquo;s rule</h2>
 <p>Results for 2016&ndash;24, or since the coin or bar size had data. Without its best 5% of days the rule loses money, so a few big trends carry it.</p>
 <details><summary>All {{ c.stress|length }} checks</summary><div class="scroll"><table class="t"><thead><tr><th>Change</th><th class="n">A year</th><th class="n">Sharpe</th><th class="n">Worst fall</th></tr></thead><tbody>
 {% for r in c.stress %}<tr><td>{{ r.name }}</td><td class="n">{{ pct(r.cagr, 1) }}</td><td class="n">{{ "%.2f"|format(r.sharpe) }}</td><td class="n">{{ pct(r.max_drawdown) }}</td></tr>{% endfor %}</tbody></table></div></details>
-<p class="muted">Method fixed before any result: <code>docs/CRYPTO-TREND-PREREG.md</code>. Saved results: <code>research/crypto/</code>.</p>
+<p class="muted">Methods fixed before any result: <code>docs/CRYPTO-TREND-PREREG.md</code> and <code>docs/GITHUB-STRATEGIES-PREREG.md</code>. Saved results: <code>research/</code>.</p>
 <script type="application/json" id="cr-data">{{ c.charts|tojson }}</script>
 <script>
 (() => {

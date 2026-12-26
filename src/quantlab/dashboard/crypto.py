@@ -20,8 +20,8 @@ STRESS_NAMES = {"one day late": "Every trade one day late", "double costs": "Dou
                 "best 5% of days removed": "Best 5% of days removed"}
 
 
-def _load(name: str) -> Any:
-    p = ROOT / name
+def _load(name: str, area: str = "crypto") -> Any:
+    p = ROOT.parent / area / name
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
@@ -46,6 +46,30 @@ def bot_panel(config: Config) -> dict[str, Any]:
             "equity": [[r["at"][:10], r["equity"]] for r in runs if r.get("equity")]}
 
 
+def github_panel() -> dict[str, Any] | None:
+    """The sweep of ready-made GitHub bot strategies, as steps that each remove some."""
+    g = _load("summary.json", "github")
+    if not g:
+        return None
+    steps = [("Different strategies found", g["strategies"]), ("Ran on the price data", g["ran"]),
+             ("Traded at least 30 times in seven years", g["traded"]), ("Not caught using future prices", g["clean"]),
+             ("Made money in all three periods", g["profitable"]), ("Also beat holding Bitcoin in all three", g["beat_hold"]),
+             ("Unlikely to be luck", g["n_dsr95"] if g["spa_vs_hold"] < 0.05 else 0)]
+    return {**g, "steps": [{"name": n, "count": c, "share": 100 * c / steps[0][1]} for n, c in steps],
+            "final": _load("final_check.json", "github")}
+
+
+def funds_panel() -> dict[str, Any] | None:
+    a = _load("results.json", "allocation")
+    if not a:
+        return None
+    rows = [{"key": k, **{f: r[f] for f in ("name", "TRAIN", "VAL", "OOS", "FULL", "worst_3y")}, "verdict": r.get("verdict", "")}
+            for k, r in a["rules"].items() if k != "SPY"]
+    rows.sort(key=lambda r: -r["FULL"]["sharpe"])
+    return {"rows": rows, "spy": a["rules"]["SPY"], "trials": a["trials"], "positive": sum(r["verdict"] != "FAILS" for r in rows),
+            "better": sum(r["verdict"] == "BETTER THAN HOLDING" for r in rows), "passed": sum(r["verdict"] in ("PROFITABLE", "BETTER THAN HOLDING") for r in rows)}
+
+
 def crypto_state(config: Config) -> dict[str, Any] | None:
     dev, hold = _load("dev_results.json"), _load("holdout_result.json")
     if not dev or not hold:
@@ -63,7 +87,7 @@ def crypto_state(config: Config) -> dict[str, Any] | None:
                "cagr": v["FULL"]["cagr"], "sharpe": v["FULL"]["sharpe"], "max_drawdown": v["FULL"]["max_drawdown"]}
               for k, v in dev["robustness"].items() if "FULL" in v]
     return {
-        "bot": bot_panel(config), "window": dev["window"], "configurations": dev["configurations"],
+        "bot": bot_panel(config), "github": github_panel(), "funds": funds_panel(), "window": dev["window"], "configurations": dev["configurations"],
         "rules": [{"key": k, "name": RULE_NAMES[k], **a[k]} for k in RULE_NAMES], "benchmark": bench, "periods": PERIODS,
         "holdout": hold, "video": video, "bars": bars, "markets": markets, "stress": stress,
         "video_setups": len(b), "video_profitable": sum(r["profitable"] for r in b),

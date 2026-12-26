@@ -1,0 +1,846 @@
+{
+ "data": "Bitstamp BTC/USD 1-minute, 2018-2024, 0.30% cost a side",
+ "found": 5450,
+ "downloaded": 1491,
+ "skill_files": 5198,
+ "strategies": 1437,
+ "ran": 1046,
+ "timed_out": 120,
+ "could_not_run": 271,
+ "traded": 750,
+ "look_ahead": 28,
+ "unproven": 1,
+ "clean": 722,
+ "made_money": 161,
+ "profitable": 37,
+ "beat_hold": 2,
+ "median_total": -0.8928638650490259,
+ "median_total_low_cost": -0.34675335239745453,
+ "profitable_low_cost": 75,
+ "hold": {
+  "TRAIN": {
+   "cagr": -0.28350967700717633,
+   "sharpe": -0.04092423930109222,
+   "max_dd": -0.8146005141789903
+  },
+  "VAL": {
+   "cagr": 1.535858513536383,
+   "sharpe": 1.5933931793068663,
+   "max_dd": -0.5328395104611714
+  },
+  "OOS": {
+   "cagr": 0.26396268595305794,
+   "sharpe": 0.7020990873667788,
+   "max_dd": -0.6700114824115657
+  },
+  "FULL": {
+   "cagr": 0.3116017363714718,
+   "sharpe": 0.743426088518471,
+   "max_dd": -0.8146005141789903
+  }
+ },
+ "bars": [
+  {
+   "name": "1 minute",
+   "n": 57,
+   "profitable": 1,
+   "beat_hold": 0,
+   "median_total": -0.9072189612908985
+  },
+  {
+   "name": "5 minutes",
+   "n": 357,
+   "profitable": 15,
+   "beat_hold": 0,
+   "median_total": -0.9105139518603083
+  },
+  {
+   "name": "15 minutes",
+   "n": 93,
+   "profitable": 0,
+   "beat_hold": 0,
+   "median_total": -0.973446361382276
+  },
+  {
+   "name": "30 minutes",
+   "n": 12,
+   "profitable": 0,
+   "beat_hold": 0,
+   "median_total": -0.6581172012665909
+  },
+  {
+   "name": "1 hour",
+   "n": 129,
+   "profitable": 6,
+   "beat_hold": 2,
+   "median_total": -0.9160454256247118
+  },
+  {
+   "name": "4 hours",
+   "n": 52,
+   "profitable": 11,
+   "beat_hold": 0,
+   "median_total": 1.305707797050042
+  },
+  {
+   "name": "1 day",
+   "n": 11,
+   "profitable": 3,
+   "beat_hold": 0,
+   "median_total": -0.18556078625900896
+  }
+ ],
+ "best": [
+  {
+   "name": "Ichimoku_v37",
+   "repo": "AlexCryptoKing/freqtrade",
+   "bar": "4 hours",
+   "trades": 60,
+   "cagr": {
+    "TRAIN": 0.3783,
+    "VAL": 0.8658,
+    "OOS": 0.3755,
+    "FULL": 0.5016
+   },
+   "sharpe": {
+    "TRAIN": 1.049,
+    "VAL": 1.371,
+    "OOS": 1.119,
+    "FULL": 1.166
+   },
+   "max_dd": -0.51,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.394
+  },
+  {
+   "name": "ClucHAnix_hhll",
+   "repo": "AlexCryptoKing/freqtrade",
+   "bar": "5 minutes",
+   "trades": 94,
+   "cagr": {
+    "TRAIN": 0.195,
+    "VAL": 0.3392,
+    "OOS": 0.0413,
+    "FULL": 0.1638
+   },
+   "sharpe": {
+    "TRAIN": 0.983,
+    "VAL": 1.483,
+    "OOS": 0.768,
+    "FULL": 1.024
+   },
+   "max_dd": -0.234,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.296
+  },
+  {
+   "name": "NotAnotherSMAOffsetStrategy",
+   "repo": "AlexCryptoKing/freqtrade",
+   "bar": "5 minutes",
+   "trades": 35,
+   "cagr": {
+    "TRAIN": 0.0374,
+    "VAL": 0.0508,
+    "OOS": 0.0068,
+    "FULL": 0.0279
+   },
+   "sharpe": {
+    "TRAIN": 0.677,
+    "VAL": 0.756,
+    "OOS": 0.708,
+    "FULL": 0.598
+   },
+   "max_dd": -0.094,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.026
+  },
+  {
+   "name": "SUPPORT_RESISTANCE",
+   "repo": "djienne/YOUTUBE_STRATEGIES_FREQTRADE",
+   "bar": "12 hours",
+   "trades": 123,
+   "cagr": {
+    "TRAIN": 0.2327,
+    "VAL": 1.0651,
+    "OOS": 0.4076,
+    "FULL": 0.5122
+   },
+   "sharpe": {
+    "TRAIN": 0.649,
+    "VAL": 1.541,
+    "OOS": 1.129,
+    "FULL": 1.071
+   },
+   "max_dd": -0.599,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.301
+  },
+  {
+   "name": "AlligatorStrategy",
+   "repo": "AlexCryptoKing/freqtrade",
+   "bar": "1 hour",
+   "trades": 218,
+   "cagr": {
+    "TRAIN": 0.1939,
+    "VAL": 0.8889,
+    "OOS": 0.2086,
+    "FULL": 0.3684
+   },
+   "sharpe": {
+    "TRAIN": 0.623,
+    "VAL": 1.595,
+    "OOS": 0.784,
+    "FULL": 0.995
+   },
+   "max_dd": -0.422,
+   "beat_hold": true,
+   "approx": false,
+   "dsr": 0.228
+  },
+  {
+   "name": "RSI_Futures",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "4 hours",
+   "trades": 68,
+   "cagr": {
+    "TRAIN": 0.1527,
+    "VAL": 0.8398,
+    "OOS": 0.13,
+    "FULL": 0.3063
+   },
+   "sharpe": {
+    "TRAIN": 0.598,
+    "VAL": 1.789,
+    "OOS": 0.688,
+    "FULL": 1.038
+   },
+   "max_dd": -0.338,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.261
+  },
+  {
+   "name": "SmaRsiStrategy",
+   "repo": "DutchCryptoDad/FreqtradeBotStrategyDevelopmentForBeginners",
+   "bar": "1 day",
+   "trades": 66,
+   "cagr": {
+    "TRAIN": 0.167,
+    "VAL": 0.7596,
+    "OOS": 0.2784,
+    "FULL": 0.3647
+   },
+   "sharpe": {
+    "TRAIN": 0.568,
+    "VAL": 1.322,
+    "OOS": 0.845,
+    "FULL": 0.92
+   },
+   "max_dd": -0.532,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.179
+  },
+  {
+   "name": "ActionZone",
+   "repo": "miwtoo/ft-action-zone",
+   "bar": "1 day",
+   "trades": 35,
+   "cagr": {
+    "TRAIN": 0.1339,
+    "VAL": 1.6098,
+    "OOS": 0.1911,
+    "FULL": 0.4697
+   },
+   "sharpe": {
+    "TRAIN": 0.5,
+    "VAL": 1.971,
+    "OOS": 0.651,
+    "FULL": 1.052
+   },
+   "max_dd": -0.607,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.284
+  },
+  {
+   "name": "NotAnotherSMAOffsetStrategyHO",
+   "repo": "MMR-19/freqtrade-strategies",
+   "bar": "5 minutes",
+   "trades": 38,
+   "cagr": {
+    "TRAIN": 0.0277,
+    "VAL": 0.0991,
+    "OOS": 0.0114,
+    "FULL": 0.0404
+   },
+   "sharpe": {
+    "TRAIN": 0.499,
+    "VAL": 1.398,
+    "OOS": 0.699,
+    "FULL": 0.826
+   },
+   "max_dd": -0.058,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.086
+  },
+  {
+   "name": "NormalizerStrategyHO2",
+   "repo": "AlexCryptoKing/freqtrade",
+   "bar": "1 hour",
+   "trades": 58,
+   "cagr": {
+    "TRAIN": 0.1127,
+    "VAL": 0.1562,
+    "OOS": 0.1123,
+    "FULL": 0.1248
+   },
+   "sharpe": {
+    "TRAIN": 0.471,
+    "VAL": 0.562,
+    "OOS": 0.463,
+    "FULL": 0.494
+   },
+   "max_dd": -0.709,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.022
+  },
+  {
+   "name": "MultiActionZone",
+   "repo": "miwtoo/ft-action-zone",
+   "bar": "4 hours",
+   "trades": 34,
+   "cagr": {
+    "TRAIN": 0.1124,
+    "VAL": 1.5856,
+    "OOS": 0.1806,
+    "FULL": 0.4523
+   },
+   "sharpe": {
+    "TRAIN": 0.46,
+    "VAL": 1.954,
+    "OOS": 0.627,
+    "FULL": 1.027
+   },
+   "max_dd": -0.614,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.261
+  },
+  {
+   "name": "NASOSv4",
+   "repo": "AlexCryptoKing/freqtrade",
+   "bar": "5 minutes",
+   "trades": 48,
+   "cagr": {
+    "TRAIN": 0.044,
+    "VAL": 0.0858,
+    "OOS": 0.0168,
+    "FULL": 0.0439
+   },
+   "sharpe": {
+    "TRAIN": 0.443,
+    "VAL": 0.615,
+    "OOS": 0.939,
+    "FULL": 0.473
+   },
+   "max_dd": -0.254,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.029
+  },
+  {
+   "name": "NormalizerStrategy",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "1 hour",
+   "trades": 86,
+   "cagr": {
+    "TRAIN": 0.2141,
+    "VAL": 0.1087,
+    "OOS": 0.0929,
+    "FULL": 0.1309
+   },
+   "sharpe": {
+    "TRAIN": 0.624,
+    "VAL": 0.485,
+    "OOS": 0.426,
+    "FULL": 0.503
+   },
+   "max_dd": -0.709,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.023
+  },
+  {
+   "name": "BB_RPB_TSL",
+   "repo": "djienne/YOUTUBE_STRATEGIES_FREQTRADE",
+   "bar": "1 hour",
+   "trades": 86,
+   "cagr": {
+    "TRAIN": 0.2447,
+    "VAL": 0.2353,
+    "OOS": 0.0856,
+    "FULL": 0.1713
+   },
+   "sharpe": {
+    "TRAIN": 0.728,
+    "VAL": 0.698,
+    "OOS": 0.421,
+    "FULL": 0.603
+   },
+   "max_dd": -0.442,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.046
+  },
+  {
+   "name": "Ichimoku_v5",
+   "repo": "tutecode/freq-strategies",
+   "bar": "4 hours",
+   "trades": 83,
+   "cagr": {
+    "TRAIN": 0.1124,
+    "VAL": 0.456,
+    "OOS": 0.0675,
+    "FULL": 0.1804
+   },
+   "sharpe": {
+    "TRAIN": 0.49,
+    "VAL": 1.098,
+    "OOS": 0.375,
+    "FULL": 0.662
+   },
+   "max_dd": -0.628,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.051
+  },
+  {
+   "name": "true_lambo",
+   "repo": "AlexCryptoKing/freqtrade",
+   "bar": "5 minutes",
+   "trades": 61,
+   "cagr": {
+    "TRAIN": 0.1136,
+    "VAL": 0.1942,
+    "OOS": 0.0335,
+    "FULL": 0.1003
+   },
+   "sharpe": {
+    "TRAIN": 0.477,
+    "VAL": 0.968,
+    "OOS": 0.369,
+    "FULL": 0.525
+   },
+   "max_dd": -0.464,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.023
+  },
+  {
+   "name": "ReinforcedAverageStrategy",
+   "repo": "AlexCryptoKing/freqtrade",
+   "bar": "4 hours",
+   "trades": 179,
+   "cagr": {
+    "TRAIN": 0.1462,
+    "VAL": 0.7307,
+    "OOS": 0.063,
+    "FULL": 0.2485
+   },
+   "sharpe": {
+    "TRAIN": 0.565,
+    "VAL": 1.45,
+    "OOS": 0.363,
+    "FULL": 0.811
+   },
+   "max_dd": -0.436,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.106
+  },
+  {
+   "name": "CombinedBinHAndClucHyperV3",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "1 minute",
+   "trades": 77,
+   "cagr": {
+    "TRAIN": 0.0231,
+    "VAL": 0.0753,
+    "OOS": 0.0431,
+    "FULL": 0.0464
+   },
+   "sharpe": {
+    "TRAIN": 0.362,
+    "VAL": 0.47,
+    "OOS": 1.088,
+    "FULL": 0.453
+   },
+   "max_dd": -0.317,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.027
+  },
+  {
+   "name": "Best5m",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "5 minutes",
+   "trades": 92,
+   "cagr": {
+    "TRAIN": 0.1157,
+    "VAL": 0.1932,
+    "OOS": 0.0624,
+    "FULL": 0.1137
+   },
+   "sharpe": {
+    "TRAIN": 0.472,
+    "VAL": 0.637,
+    "OOS": 0.356,
+    "FULL": 0.464
+   },
+   "max_dd": -0.643,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.017
+  },
+  {
+   "name": "E0V1E_53_Sharpe",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "5 minutes",
+   "trades": 57,
+   "cagr": {
+    "TRAIN": 0.1385,
+    "VAL": 0.2346,
+    "OOS": 0.0378,
+    "FULL": 0.1198
+   },
+   "sharpe": {
+    "TRAIN": 0.773,
+    "VAL": 0.928,
+    "OOS": 0.343,
+    "FULL": 0.676
+   },
+   "max_dd": -0.254,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.072
+  },
+  {
+   "name": "Ichimoku_v7",
+   "repo": "tutecode/freq-strategies",
+   "bar": "4 hours",
+   "trades": 115,
+   "cagr": {
+    "TRAIN": 0.046,
+    "VAL": 0.9187,
+    "OOS": 0.1872,
+    "FULL": 0.3135
+   },
+   "sharpe": {
+    "TRAIN": 0.333,
+    "VAL": 1.444,
+    "OOS": 0.645,
+    "FULL": 0.816
+   },
+   "max_dd": -0.628,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.113
+  },
+  {
+   "name": "Ichimoku_v1",
+   "repo": "tutecode/freq-strategies",
+   "bar": "4 hours",
+   "trades": 42,
+   "cagr": {
+    "TRAIN": 0.0415,
+    "VAL": 1.4226,
+    "OOS": 0.1975,
+    "FULL": 0.4075
+   },
+   "sharpe": {
+    "TRAIN": 0.324,
+    "VAL": 1.877,
+    "OOS": 0.66,
+    "FULL": 0.963
+   },
+   "max_dd": -0.534,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.208
+  },
+  {
+   "name": "EMAPriceCrossoverWithThreshold",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "1 hour",
+   "trades": 169,
+   "cagr": {
+    "TRAIN": 0.0486,
+    "VAL": 0.7931,
+    "OOS": 0.2153,
+    "FULL": 0.3022
+   },
+   "sharpe": {
+    "TRAIN": 0.319,
+    "VAL": 1.411,
+    "OOS": 0.704,
+    "FULL": 0.828
+   },
+   "max_dd": -0.585,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.12
+  },
+  {
+   "name": "NFI5MOHO_WIP_2",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "5 minutes",
+   "trades": 45,
+   "cagr": {
+    "TRAIN": 0.072,
+    "VAL": 0.2169,
+    "OOS": 0.0306,
+    "FULL": 0.093
+   },
+   "sharpe": {
+    "TRAIN": 0.411,
+    "VAL": 1.44,
+    "OOS": 0.285,
+    "FULL": 0.421
+   },
+   "max_dd": -0.711,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.012
+  },
+  {
+   "name": "Ichimoku_SenkouSpanCross",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "4 hours",
+   "trades": 42,
+   "cagr": {
+    "TRAIN": 0.0221,
+    "VAL": 1.3764,
+    "OOS": 0.1624,
+    "FULL": 0.3746
+   },
+   "sharpe": {
+    "TRAIN": 0.285,
+    "VAL": 1.843,
+    "OOS": 0.584,
+    "FULL": 0.913
+   },
+   "max_dd": -0.574,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.172
+  },
+  {
+   "name": "VolatilitySystem",
+   "repo": "AlexCryptoKing/freqtrade",
+   "bar": "1 hour",
+   "trades": 107,
+   "cagr": {
+    "TRAIN": 0.0113,
+    "VAL": 1.3812,
+    "OOS": 0.3093,
+    "FULL": 0.443
+   },
+   "sharpe": {
+    "TRAIN": 0.261,
+    "VAL": 1.903,
+    "OOS": 0.914,
+    "FULL": 1.037
+   },
+   "max_dd": -0.516,
+   "beat_hold": true,
+   "approx": true,
+   "dsr": 0.269
+  },
+  {
+   "name": "NFI5MOHO_WIP_1",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "5 minutes",
+   "trades": 45,
+   "cagr": {
+    "TRAIN": 0.0545,
+    "VAL": 0.2006,
+    "OOS": 0.0184,
+    "FULL": 0.0781
+   },
+   "sharpe": {
+    "TRAIN": 0.383,
+    "VAL": 1.401,
+    "OOS": 0.257,
+    "FULL": 0.389
+   },
+   "max_dd": -0.711,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.01
+  },
+  {
+   "name": "Ichimoku",
+   "repo": "djienne/YOUTUBE_STRATEGIES_FREQTRADE",
+   "bar": "4 hours",
+   "trades": 93,
+   "cagr": {
+    "TRAIN": 0.0283,
+    "VAL": 0.1422,
+    "OOS": 0.1254,
+    "FULL": 0.1014
+   },
+   "sharpe": {
+    "TRAIN": 0.241,
+    "VAL": 0.622,
+    "OOS": 0.739,
+    "FULL": 0.514
+   },
+   "max_dd": -0.332,
+   "beat_hold": false,
+   "approx": true,
+   "dsr": 0.02
+  },
+  {
+   "name": "V8ichi",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "5 minutes",
+   "trades": 37,
+   "cagr": {
+    "TRAIN": 0.0217,
+    "VAL": 0.1246,
+    "OOS": 0.005,
+    "FULL": 0.0427
+   },
+   "sharpe": {
+    "TRAIN": 0.228,
+    "VAL": 0.859,
+    "OOS": 0.577,
+    "FULL": 0.434
+   },
+   "max_dd": -0.251,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.022
+  },
+  {
+   "name": "V8ichi",
+   "repo": "RoboticAutomations/freqtradestrategies",
+   "bar": "5 minutes",
+   "trades": 38,
+   "cagr": {
+    "TRAIN": 0.0036,
+    "VAL": 0.111,
+    "OOS": 0.005,
+    "FULL": 0.0338
+   },
+   "sharpe": {
+    "TRAIN": 0.101,
+    "VAL": 0.789,
+    "OOS": 0.577,
+    "FULL": 0.365
+   },
+   "max_dd": -0.249,
+   "beat_hold": false,
+   "approx": false,
+   "dsr": 0.014
+  }
+ ],
+ "spa_vs_hold": 0.7742257742257742,
+ "spa_vs_cash": 0.21478521478521478,
+ "N_trials": 1406,
+ "max_dsr": 0.419084756472807,
+ "n_dsr95": 0,
+ "published_before_2022": {
+  "n": 50,
+  "won_before": 7,
+  "still_won_after": 5,
+  "beat_hold_after": 1
+ },
+ "robustness": {
+  "AlligatorStrategy": {
+   "base": [
+    0.62,
+    1.59,
+    0.78,
+    0.368,
+    -0.42
+   ],
+   "one bar late": [
+    0.71,
+    1.53,
+    0.63,
+    0.343,
+    -0.52
+   ],
+   "cost 0.60%": [
+    0.21,
+    1.15,
+    0.17,
+    0.134,
+    -0.58
+   ],
+   "cost 0.10%": [
+    0.9,
+    1.89,
+    1.2,
+    0.55,
+    -0.35
+   ],
+   "top3 share of log gain": 0.5367773356148353,
+   "without best 3 trades, total": 1.767099326871144,
+   "p random timing": 0.0033222591362126247
+  },
+  "VolatilitySystem": {
+   "base": [
+    0.26,
+    1.9,
+    0.91,
+    0.443,
+    -0.52
+   ],
+   "one bar late": [
+    0.12,
+    1.94,
+    0.83,
+    0.405,
+    -0.54
+   ],
+   "cost 0.60%": [
+    0.07,
+    1.77,
+    0.62,
+    0.316,
+    -0.55
+   ],
+   "cost 0.10%": [
+    0.39,
+    1.99,
+    1.11,
+    0.534,
+    -0.5
+   ],
+   "top3 share of log gain": 0.48907287044767894,
+   "without best 3 trades, total": 2.716161400806304,
+   "p random timing": 0.013289036544850499
+  }
+ },
+ "ether": {
+  "hold": [
+   -0.42,
+   2.15,
+   0.29,
+   0.241,
+   -0.94
+  ],
+  "tested": 11,
+  "beat_hold": 2,
+  "profitable_every_period": 4
+ }
+}

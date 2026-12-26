@@ -30,3 +30,15 @@ def test_numbers_match_the_saved_results(ctx):
     assert s["video_setups"] == sum(r["setups"] for r in s["video"]) == sum(r["setups"] for r in s["bars"]) == 336
     assert s["video_profitable"] == sum(r["profitable"] for r in s["markets"]) == 62
     assert s["video_beat_hold"] == 3
+
+
+def test_wider_search_numbers_match_the_saved_results(ctx):
+    s = crypto_state(ctx.config)
+    g, f = s["github"], s["funds"]
+    counts = [r["count"] for r in g["steps"]]
+    assert counts == sorted(counts, reverse=True) and counts[0] == 1437
+    assert g["ran"] + g["timed_out"] + g["could_not_run"] == g["strategies"]
+    assert g["traded"] - g["look_ahead"] == g["clean"]
+    assert len(f["rows"]) == 24 and f["passed"] == 0
+    text = TestClient(create_app(ctx)).get("/crypto").text
+    assert "What ready-made GitHub bots did" in text and "S&amp;P 500, just holding" in text
