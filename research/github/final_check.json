@@ -1,0 +1,32 @@
+{
+ "window": [
+  "2025-01-01",
+  "2026-12-24"
+ ],
+ "cost_per_side": 0.003,
+ "results": {
+  "AlligatorStrategy": {
+   "total": -0.3183115204928536,
+   "sharpe": -0.7522849098789767,
+   "max_dd": -0.41406373787960626,
+   "trades": 67,
+   "in_market": 0.307,
+   "p": 0.8765308672831792
+  },
+  "VolatilitySystem": {
+   "total": -0.15879979798043475,
+   "sharpe": -0.18465963603056204,
+   "max_dd": -0.4372331371195992,
+   "trades": 34,
+   "in_market": 0.448,
+   "p": 0.6478380404898775
+  },
+  "HOLD": {
+   "total": -0.47623434176063506,
+   "sharpe": -0.47534040534990246,
+   "max_dd": -0.65504906676929
+  }
+ },
+ "verdict": "FAILED",
+ "sentence": "The two that beat holding were then run once on 2025–26 prices: AlligatorStrategy lost 32% and VolatilitySystem lost 16%, while holding lost 48%."
+}

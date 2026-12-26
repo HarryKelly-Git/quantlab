@@ -1,2 +1,14 @@
-{"finalists": ["AlligatorStrategy", "VolatilitySystem"], "window": ["2025-01-01", "2026-12-24"], "cost_per_side": 0.003, "max_evaluations": 1, "evaluations_used": 0,
- "note": "Fixed before opening. Bitcoin is already known to have fallen over this window, so a good result cannot prove a rule."}
+{
+ "finalists": [
+  "AlligatorStrategy",
+  "VolatilitySystem"
+ ],
+ "window": [
+  "2025-01-01",
+  "2026-12-24"
+ ],
+ "cost_per_side": 0.003,
+ "max_evaluations": 1,
+ "evaluations_used": 1,
+ "note": "Fixed before opening. Bitcoin is already known to have fallen over this window, so a good result cannot prove a rule."
+}

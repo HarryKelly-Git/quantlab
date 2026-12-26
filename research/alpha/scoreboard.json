@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-26 00:29 UTC",
+ "generated_at": "2026-12-26 03:25 UTC",
  "headline": "No money-making rule has been proven yet. The paper bot runs, but its strategies earn about zero on honest 2016-24 data.",
  "paper_only": true,
- "holdout": "2025+ stock data is sealed and untouched (0 of 1 uses). The crypto study used its own 2025-26 test once.",
+ "holdout": "2025+ stock data is sealed and untouched (0 of 1 uses). The crypto study used its own 2025-26 test once, and the GitHub finalists were checked on that period once.",
  "counts": {
-  "ideas": 65,
-  "ledger_runs": 861,
-  "FAILED": 37,
+  "ideas": 67,
+  "ledger_runs": 887,
+  "FAILED": 39,
   "NO_IMPROVEMENT": 9,
   "BLOCKED": 1,
   "USEFUL": 4,
@@ -54,7 +54,7 @@
   "options": "Options",
   "vol": "Volatility forecasting",
   "market": "Whole-market timing (ETF money)",
-  "crypto": "Crypto trends and YouTube strategies"
+  "crypto": "Crypto trends, YouTube and GitHub strategies"
  },
  "ideas": [
   {
@@ -706,6 +706,26 @@
    "key_number": "62 of 336 set-ups made money in all three periods; luck test p=0.26",
    "meaning": "The best results are what chance alone would produce.",
    "source": "research/crypto/dev_results.json"
+  },
+  {
+   "id": "GH",
+   "area": "crypto",
+   "name": "1,437 ready-made bot strategies from GitHub",
+   "question": "Do the bots people share for free work?",
+   "verdict": "FAILED",
+   "key_number": "750 traded; 28 cheated with future prices; 37 made money in all three periods; 2 also beat holding, then ended at -31.8% and -15.9% in 2025-26",
+   "meaning": "The typical one loses about nine tenths of the money to trading costs.",
+   "source": "docs/GITHUB-STRATEGIES-RESULTS.md"
+  },
+  {
+   "id": "ETF",
+   "area": "market",
+   "name": "Twenty-four published fund-rotation rules",
+   "question": "Does moving between stock, bond and gold funds beat holding?",
+   "verdict": "FAILED",
+   "key_number": "None beat both the S&P 500 and 60/40 in every period. Closest: S&P 500 with a volatility limit, +10.0%/yr and worst fall -20.4%, vs +11.8%/yr and -47.2% for holding",
+   "meaning": "They can soften falls, usually by giving up return. No sign of skill.",
+   "source": "docs/GITHUB-STRATEGIES-RESULTS.md"
   }
  ],
  "fixes": [

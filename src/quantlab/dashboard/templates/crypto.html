@@ -68,7 +68,7 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600}code{font-size:13px
 
 {% if c.github %}{% set g = c.github %}
 <h2>What ready-made GitHub bots did</h2>
-<p>I searched {{ "{:,}".format(g.found) }} trading repositories, downloaded the {{ "{:,}".format(g.downloaded) }} most relevant and ran every Freqtrade strategy in them on Bitcoin, minute by minute, from 2018 to 2024. The typical one turned $1 into {{ "$%.2f"|format(1 + g.median_total) }} after Alpaca&rsquo;s trading costs.</p>
+<p>I found {{ "{:,}".format(g.found) }} trading repositories, downloaded the {{ "{:,}".format(g.downloaded) }} most relevant and tested the Freqtrade strategies in them on Bitcoin, minute by minute, from 2018 to 2024. The typical one that ran turned $1 into {{ "$%.2f"|format(1 + g.median_total) }} after Alpaca&rsquo;s trading costs.</p>
 <div class="scroll"><table class="t"><thead><tr><th>Step</th><th class="n">Strategies left</th></tr></thead><tbody>
 {% for r in g.steps %}<tr><td>{{ r.name }}</td><td class="n"><span class="meter wide" aria-hidden="true"><i style="width:{{ r.share|round(1) }}%"></i></span><span class="cnt four">{{ "{:,}".format(r.count) }}</span></td></tr>{% endfor %}</tbody></table></div>
 <p>{{ g.look_ahead }} were caught using prices from the future, including the most profitable-looking ones. A test for luck across the rest gives p = {{ "%.2f"|format(g.spa_vs_hold) }} against holding, where below 0.05 would be convincing.{% if g.final %} {{ g.final.sentence }}{% endif %}</p>

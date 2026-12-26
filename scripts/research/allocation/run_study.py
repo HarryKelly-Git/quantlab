@@ -10,7 +10,12 @@ import numpy as np
 import pandas as pd
 
 from quantlab.allocation import engine, rules
-from quantlab.validation.stats import deflated_sharpe, holm, null_sharpe_variance, stationary_bootstrap_indices
+from quantlab.validation.stats import (
+    deflated_sharpe,
+    holm,
+    null_sharpe_variance,
+    stationary_bootstrap_indices,
+)
 
 START = "2008-06-30"
 SPLITS = {"TRAIN": ("2008-07-01", "2013-12-31"), "VAL": ("2014-01-01", "2018-12-31"), "OOS": ("2019-01-01", "2024-12-31")}
