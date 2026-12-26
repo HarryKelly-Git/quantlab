@@ -16,5 +16,6 @@ __pycache__/
 build/
 dist/
 
-# agent worktrees created by Claude Code (transient)
-.claude/
+# Claude Code: worktrees and local settings are transient; the reviewed project skills are shared
+.claude/*
+!.claude/skills/

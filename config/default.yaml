@@ -531,3 +531,20 @@ momentum_breakout:
     fee_per_contract: 0.0
     spread_short_em: 1.0
     stock_round_trip_bps: 10.0
+
+# Crypto trend PAPER bot (docs/CRYPTO-TREND-PREREG.md rule C1). The rule itself is fixed in quantlab.crypto.signals.
+# It uses its OWN Alpaca paper account, so it can never touch the stock bot's positions.
+crypto_bot:
+  key_id_env: ALPACA_CRYPTO_PAPER_KEY_ID
+  secret_env: ALPACA_CRYPTO_PAPER_SECRET_KEY
+  state_dir: var/crypto_bot
+  history_start: "2021-01-01"
+  min_history_days: 400
+  max_missing_days: 3          # in the last min_history_days; more -> NO TRADE
+  max_drawdown: 0.25           # from the bot's own equity peak: sell everything and pause until a person resumes
+  min_order_usd: 20
+  max_order_usd: 190000        # Alpaca's crypto limit is 200,000 per order
+  fee_rate: 0.0025             # taker fee, lowest volume tier
+  max_quote_age_seconds: 300
+  max_spread: 0.01
+  fill_wait_seconds: 30
